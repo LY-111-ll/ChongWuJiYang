@@ -6,7 +6,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 class WarmHomeBackendApplicationTests {
 
-	printf("")
+
 	@Test
 	void contextLoads() {
 	}

@@ -3,7 +3,7 @@ spring:
     name: warm-home-backend
   datasource:
     # Override DB_URL if the database host or connection options change.
-    url: ${DB_URL:jdbc:mysql://192.168.182.138:3306/warm_home?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
+    url: ${DB_URL:jdbc:mysql://192.168.182.138:3306/warm-home?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -11,3 +11,8 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: 43200

@@ -27,8 +27,10 @@ jobs:
       - name: 赋予 Maven wrapper 执行权限
         run: chmod +x mvnw
 
-      - name: 编译并测试
-        run: ./mvnw -B clean verify
+      - name: 编译并测试（跳过依赖内网数据库的用例）
+        # GitHub 云端 Runner 无法访问内网 MySQL，上下文加载测试与真实库连通性测试
+        # 只能在 self-hosted runner 上跑；云端 CI 保留纯单元测试与 WebMvc 测试。
+        run: ./mvnw -B clean verify -Dtest='!LiveDatabaseConnectivityTests,!WarmHomeBackendApplicationTests'
         env:
           DB_URL: 'jdbc:mysql://192.168.182.138:3306/warm-home?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai'
           DB_USERNAME: ${{ secrets.DB_USERNAME }}

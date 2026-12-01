@@ -16,6 +16,11 @@ public class FosterFamilyService {
 	private final FosterFamilyMapper mapper;
 	public FosterFamilyService(FosterFamilyMapper mapper) { this.mapper=mapper; }
 	public List<FosterFamily> list() { return mapper.selectList(Wrappers.<FosterFamily>lambdaQuery().eq(FosterFamily::getStatus,"ACTIVE").orderByDesc(FosterFamily::getId)); }
+	public List<FosterFamily> listMine(UserPrincipal user) {
+		return mapper.selectList(Wrappers.<FosterFamily>lambdaQuery()
+				.eq(!"ADMIN".equals(user.role()), FosterFamily::getOwnerUserId, user.userId())
+				.orderByDesc(FosterFamily::getId));
+	}
 	@Transactional public FosterFamily create(FosterFamilyRequest r, UserPrincipal u) {
 		FosterFamily f=new FosterFamily(); f.setOwnerUserId(u.userId()); f.setName(r.name().trim()); f.setAddress(r.address().trim());
 		f.setDescription(r.description()); f.setCapacity(r.capacity()); f.setPricePerDay(r.pricePerDay()); f.setStatus("PENDING"); mapper.insert(f); return f;

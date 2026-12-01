@@ -24,7 +24,7 @@ public class AdoptionService {
 	public AdoptionService(AdoptionProfileMapper profiles,AdoptionApplicationMapper applications,PetMapper pets){this.profiles=profiles;this.applications=applications;this.pets=pets;}
 	public List<AdoptionListing> listProfiles(){return profiles.selectList(Wrappers.<AdoptionProfile>lambdaQuery().in(AdoptionProfile::getStatus,"SEEKING","APPLICATION_PENDING").orderByDesc(AdoptionProfile::getId)).stream().map(profile -> {
 		Pet pet = pets.selectById(profile.getPetId());
-		AdoptionListing.PetCard card = pet == null ? null : new AdoptionListing.PetCard(pet.getId(), pet.getName(), pet.getSpecies(), pet.getBreed(), pet.getGender(), pet.getBirthDate(), pet.getWeightKg(), pet.getHealthNotes());
+		AdoptionListing.PetCard card = pet == null ? null : new AdoptionListing.PetCard(pet.getId(), pet.getName(), pet.getSpecies(), pet.getBreed(), pet.getGender(), pet.getBirthDate(), pet.getWeightKg());
 		return new AdoptionListing(profile.getId(), profile.getPetId(), profile.getReason(), profile.getAdoptionRequirements(), profile.getStatus(), profile.getPublishedAt(), card);
 	}).toList();}
 	@Transactional public AdoptionProfile publish(AdoptionProfileRequest r,UserPrincipal u){
@@ -37,6 +37,15 @@ public class AdoptionService {
 	}
 	@Transactional public void withdraw(Long id,UserPrincipal u){AdoptionProfile p=profile(id);if(!p.getPublisherUserId().equals(u.userId())&&!"ADMIN".equals(u.role()))throw new AccessDeniedException("Publisher or admin only");if(!List.of("SEEKING","APPLICATION_PENDING").contains(p.getStatus()))throw new IllegalArgumentException("Profile cannot be withdrawn now");p.setStatus("WITHDRAWN");profiles.updateById(p);applications.update(null,Wrappers.<AdoptionApplication>lambdaUpdate().eq(AdoptionApplication::getProfileId,p.getId()).eq(AdoptionApplication::getStatus,"PENDING").set(AdoptionApplication::getStatus,"WITHDRAWN").set(AdoptionApplication::getReviewedAt,LocalDateTime.now()));Pet pet=pets.selectById(p.getPetId());if(pet!=null&&"SEEKING_ADOPTION".equals(pet.getStatus())){pet.setStatus("ACTIVE");pets.updateById(pet);}}
 	public List<AdoptionApplication> myApplications(UserPrincipal u){return applications.selectList(Wrappers.<AdoptionApplication>lambdaQuery().eq(AdoptionApplication::getApplicantUserId,u.userId()).orderByDesc(AdoptionApplication::getId));}
+	public List<AdoptionApplication> applicationsForProfile(Long profileId, UserPrincipal user) {
+		AdoptionProfile profile = profile(profileId);
+		if (!profile.getPublisherUserId().equals(user.userId()) && !"ADMIN".equals(user.role())) {
+			throw new AccessDeniedException("Only the publisher or an administrator may view applications for this profile");
+		}
+		return applications.selectList(Wrappers.<AdoptionApplication>lambdaQuery()
+				.eq(AdoptionApplication::getProfileId, profileId)
+				.orderByDesc(AdoptionApplication::getId));
+	}
 	@Transactional public void cancelApplication(Long id, UserPrincipal u) {
 		AdoptionApplication application = applications.selectById(id);
 		if (application == null) throw new ResourceNotFoundException("Adoption application", id);

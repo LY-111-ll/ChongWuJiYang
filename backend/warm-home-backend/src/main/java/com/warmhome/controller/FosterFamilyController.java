@@ -12,6 +12,7 @@ public class FosterFamilyController {
 	private final FosterFamilyService service;
 	public FosterFamilyController(FosterFamilyService service){this.service=service;}
 	@GetMapping public List<FosterFamily> list(){return service.list();}
+	@GetMapping("/mine") public List<FosterFamily> mine(@AuthenticationPrincipal UserPrincipal u){return service.listMine(u);}
 	@PostMapping public FosterFamily create(@AuthenticationPrincipal UserPrincipal u,@Valid @RequestBody FosterFamilyRequest r){return service.create(r,u);}
 	@PutMapping("/{id}") public FosterFamily update(@AuthenticationPrincipal UserPrincipal u,@PathVariable Long id,@Valid @RequestBody FosterFamilyRequest r){return service.update(id,r,u);}
 }

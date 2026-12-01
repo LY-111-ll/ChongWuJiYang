@@ -1,50 +1,70 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { route, navigate, isActive } from './router'
+import { auth, ui, isLoggedIn, isAdmin, clearSession } from './store'
+import { unreadCount } from './chat'
+import HomeView from './views/HomeView.vue'
+import FosterView from './views/FosterView.vue'
+import FosterDetailView from './views/FosterDetailView.vue'
+import AdoptionView from './views/AdoptionView.vue'
+import AdoptionDetailView from './views/AdoptionDetailView.vue'
+import PetsView from './views/PetsView.vue'
+import OrdersView from './views/OrdersView.vue'
+import ApplicationsView from './views/ApplicationsView.vue'
+import MessagesView from './views/MessagesView.vue'
+import AuthView from './views/AuthView.vue'
+import AdminView from './views/AdminView.vue'
 
 const menuOpen = ref(false)
+const userMenuOpen = ref(false)
 
-const closeMenu = () => {
+const protectedPages = ['/pets', '/orders', '/applications', '/messages', '/admin']
+
+const currentView = computed(() => {
+  const path = route.path
+  if (protectedPages.some(p => path === p || path.startsWith(p + '/')) && !isLoggedIn.value) {
+    return AuthView
+  }
+  if (path === '/' || path === '') return HomeView
+  if (path.startsWith('/foster/')) return FosterDetailView
+  if (path === '/foster') return FosterView
+  if (path.startsWith('/adoption/')) return AdoptionDetailView
+  if (path === '/adoption') return AdoptionView
+  if (path === '/pets') return PetsView
+  if (path === '/orders') return OrdersView
+  if (path === '/applications') return ApplicationsView
+  if (path === '/messages') return MessagesView
+  if (path === '/login' || path === '/register') return AuthView
+  if (path === '/admin') return AdminView
+  return HomeView
+})
+
+watch(() => route.path, () => {
   menuOpen.value = false
+  userMenuOpen.value = false
+})
+
+function go(to) {
+  navigate(to)
 }
 
-const careFeatures = [
-  {
-    number: '01',
-    icon: '⌂',
-    title: '安心寄养',
-    description: '认识附近的寄养家庭，查看服务介绍与照护安排。',
-    link: '#foster',
-    tone: 'peach',
-  },
-  {
-    number: '02',
-    icon: '♡',
-    title: '温暖领养',
-    description: '为等待新家的小伙伴寻找一份长久、可靠的陪伴。',
-    link: '#adoption',
-    tone: 'sage',
-  },
-  {
-    number: '03',
-    icon: '✿',
-    title: '照顾好每一天',
-    description: '管理宠物资料与寄养订单，让每次照护都有迹可循。',
-    link: '#how-it-works',
-    tone: 'butter',
-  },
-]
+function logout() {
+  clearSession()
+  userMenuOpen.value = false
+  go('/')
+}
 
-const steps = [
-  { number: '1', title: '创建宠物档案', description: '记录名字、品种和日常照护需求。' },
-  { number: '2', title: '找到合适的帮助', description: '浏览寄养服务，或发布领养档案。' },
-  { number: '3', title: '一起安心照顾', description: '跟进订单和申请，让每一步清晰安心。' },
-]
+const unread = computed(() => unreadCount())
+
+const roleLabel = computed(() => ({
+  USER: '普通用户', ADMIN: '管理员', PERSONAL: '个人', TEAM: '团队',
+}[auth.user?.role] || '用户'))
 </script>
 
 <template>
   <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="暖窝首页" @click="closeMenu">
+      <a class="brand" href="#/" @click.prevent="go('/')" aria-label="暖窝首页">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none">
             <path d="M24 42c-2.1 0-3.8-.8-6-2.4C11.8 35 8 29.8 8 24.2c0-4.9 3.3-8.5 7.8-8.5 3.2 0 5.3 1.8 8.2 5 2.9-3.2 5-5 8.2-5 4.5 0 7.8 3.6 7.8 8.5 0 5.6-3.8 10.8-10 15.4-2.2 1.6-3.9 2.4-6 2.4Z" fill="currentColor"/>
@@ -61,122 +81,58 @@ const steps = [
       </button>
 
       <nav class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="主导航">
-        <a href="#foster" @click="closeMenu">找寄养</a>
-        <a href="#adoption" @click="closeMenu">领养小伙伴</a>
-        <a href="#how-it-works" @click="closeMenu">平台介绍</a>
+        <a href="#/foster" :class="{ active: isActive('/foster') }" @click.prevent="go('/foster')">找寄养</a>
+        <a href="#/adoption" :class="{ active: isActive('/adoption') }" @click.prevent="go('/adoption')">领养小伙伴</a>
+        <a href="#/pets" :class="{ active: isActive('/pets') }" @click.prevent="go('/pets')">我的宠物</a>
+        <a href="#/orders" :class="{ active: isActive('/orders') }" @click.prevent="go('/orders')">寄养订单</a>
+        <a href="#/messages" :class="{ active: isActive('/messages') }" @click.prevent="go('/messages')">消息<span v-if="unread" class="nav-badge">{{ unread }}</span></a>
+        <a v-if="isAdmin" href="#/admin" :class="{ active: isActive('/admin') }" @click.prevent="go('/admin')">管理后台</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="login-link" href="#get-started">登录</a>
-        <a class="button button-small" href="#get-started">加入暖窝 <span aria-hidden="true">↗</span></a>
+        <span v-if="auth.mode === 'demo'" class="mode-chip" title="后端未连接，使用浏览器本地示例数据">示例模式</span>
+        <template v-if="isLoggedIn">
+          <div class="user-menu-wrap">
+            <button class="user-button" type="button" @click="userMenuOpen = !userMenuOpen">
+              <span class="user-avatar">{{ auth.user.username.slice(0, 1).toUpperCase() }}</span>
+              <span class="user-name">{{ auth.user.username }}</span>
+              <span class="caret">▾</span>
+            </button>
+            <div v-if="userMenuOpen" class="user-dropdown">
+              <div class="dropdown-head">
+                <strong>{{ auth.user.username }}</strong>
+                <small>{{ roleLabel }} · ID {{ auth.user.id }}</small>
+              </div>
+              <button type="button" @click="go('/messages')">我的消息</button>
+              <button type="button" @click="go('/applications')">我的领养申请</button>
+              <button v-if="isAdmin" type="button" @click="go('/admin')">管理后台</button>
+              <button class="danger" type="button" @click="logout">退出登录</button>
+            </div>
+          </div>
+        </template>
+        <template v-else>
+          <a class="login-link" href="#/login" @click.prevent="go('/login')">登录</a>
+          <a class="button button-small" href="#/register" @click.prevent="go('/register')">加入暖窝 <span aria-hidden="true">↗</span></a>
+        </template>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero section-wrap">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> 给每一份陪伴，一个温柔的去处</div>
-          <h1>让爱有个<span>暖窝</span></h1>
-          <p class="hero-description">无论是短暂出行需要安心寄养，还是想为毛孩子寻找一个家，都可以从这里开始。</p>
-          <div class="hero-actions">
-            <a class="button" href="#foster">寻找寄养服务 <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#adoption">看看等待领养的小伙伴 <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-note"><span class="note-avatars" aria-hidden="true"><i>🐶</i><i>🐱</i><i>🐰</i></span><span>认真照顾每一次相遇</span></div>
-        </div>
-
-        <div class="hero-art" aria-label="宠物与温暖小屋插画">
-          <div class="sun-shape"></div>
-          <div class="art-spark spark-one">✦</div>
-          <div class="art-spark spark-two">✿</div>
-          <div class="house-card">
-            <div class="house-roof"></div>
-            <div class="house-body">
-              <div class="house-window"><span></span><span></span><span></span><span></span></div>
-              <div class="house-door"></div>
-            </div>
-          </div>
-          <div class="pet-portrait dog-portrait"><span>🐶</span><i>♡</i></div>
-          <div class="pet-portrait cat-portrait"><span>🐱</span></div>
-          <div class="floating-note"><span class="note-check">✓</span><span><b>安心托付</b><small>每一份照顾都被认真对待</small></span></div>
-          <div class="ground"></div>
-        </div>
-        <div class="hero-bottom-mark">WARM HOME <span>•</span> CARE WITH LOVE</div>
-      </section>
-
-      <section class="intro-strip section-wrap" aria-label="暖窝服务理念">
-        <p>陪伴不止于相遇，<strong>也在每一次细心照料里。</strong></p>
-        <span class="strip-flower" aria-hidden="true">✿</span>
-      </section>
-
-      <section class="services section-wrap" id="foster">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">在暖窝，可以这样开始</span>
-            <h2>把照顾与陪伴，安排得妥妥当当</h2>
-          </div>
-          <a class="text-link desktop-link" href="#how-it-works">了解使用流程 <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="service-grid">
-          <a v-for="feature in careFeatures" :key="feature.number" class="service-card" :class="feature.tone" :href="feature.link">
-            <div class="service-card-top"><span class="service-icon">{{ feature.icon }}</span><span class="service-number">{{ feature.number }}</span></div>
-            <h3>{{ feature.title }}</h3>
-            <p>{{ feature.description }}</p>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="adoption-band section-wrap" id="adoption">
-        <div class="adoption-illustration" aria-hidden="true">
-          <div class="adoption-blob"></div>
-          <span class="adoption-pet pet-one">🐕</span>
-          <span class="adoption-pet pet-two">🐈</span>
-          <span class="adoption-heart">♡</span>
-          <span class="adoption-flower">✿</span>
-        </div>
-        <div class="adoption-copy">
-          <span class="section-kicker">给等待中的它，一个家</span>
-          <h2>相遇之后，<br />就是新的开始。</h2>
-          <p>每只小动物都值得被温柔以待。浏览领养档案，了解它们的故事，也分享你能给予的爱。</p>
-          <a class="button button-cream" href="#get-started">去领养大厅看看 <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="band-decoration" aria-hidden="true">a little<br />more love</div>
-      </section>
-
-      <section class="how section-wrap" id="how-it-works">
-        <div class="section-heading centered-heading">
-          <span class="section-kicker">简单几步，安心开始</span>
-          <h2>每一步，都有暖窝陪着你</h2>
-        </div>
-        <div class="steps-grid">
-          <article v-for="step in steps" :key="step.number" class="step-card">
-            <span class="step-number">{{ step.number }}</span>
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.description }}</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="join-card section-wrap" id="get-started">
-        <div class="join-flower" aria-hidden="true">✿</div>
-        <div>
-          <span class="section-kicker">从今天开始，给爱一个位置</span>
-          <h2>欢迎来到暖窝</h2>
-          <p>创建宠物档案、发布寄养服务，或寻找等待领养的小伙伴。</p>
-        </div>
-        <a class="button" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
-      </section>
+      <component :is="currentView" />
     </main>
 
-    <footer class="footer section-wrap">
-      <a class="brand footer-brand" href="#top">
+    <footer class="footer">
+      <a class="brand footer-brand" href="#/" @click.prevent="go('/')">
         <span class="brand-mark" aria-hidden="true">✿</span>
         <span class="brand-copy"><strong>暖窝</strong><small>让爱有个暖窝</small></span>
       </a>
       <span>用心照顾每一份信任</span>
       <span class="copyright">© 2026 暖窝宠物平台</span>
     </footer>
+
+    <transition name="toast">
+      <div v-if="ui.notice" class="toast" :class="ui.noticeType">{{ ui.notice }}</div>
+    </transition>
+    <div v-if="ui.loading" class="loading-mask">加载中…</div>
   </div>
 </template>

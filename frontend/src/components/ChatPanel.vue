@@ -83,7 +83,7 @@ function timeLabel(value) {
         <input v-model="text" class="input" maxlength="500" placeholder="输入想对主人说的话…" />
         <button class="button small" type="submit">发送</button>
       </form>
-      <p class="chat-footnote">演示模式下对话保存在此浏览器中，主人会自动回复便于体验。</p>
+      <p class="chat-footnote">演示模式下对话保存在此浏览器中；服务主人登录后在「消息 → 收到的咨询」即可看到并回复。</p>
     </section>
   </div>
 </template>

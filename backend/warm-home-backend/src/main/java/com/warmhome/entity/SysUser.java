@@ -17,6 +17,7 @@ public class SysUser {
 	private String accountType;
 	private String role;
 	private String status;
+	private String mark;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 }

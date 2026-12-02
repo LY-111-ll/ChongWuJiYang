@@ -1048,174 +1048,1533 @@ export const demoData = {
     }
   ],
   "users": [
-    {"id": 900, "username": "admin_demo", "accountType": "PERSONAL", "role": "ADMIN", "status": "ACTIVE"},
+    {
+      "id": 900,
+      "username": "LY",
+      "accountType": "PERSONAL",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "password": "qweasdzxc",
+      "name": "系统管理员",
+      "gender": "UNSPECIFIED",
+      "phone": "",
+      "email": "",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
+    },
     {
       "id": 1,
       "username": "pet_user_0001",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "孙浩然",
+      "gender": "MALE",
+      "phone": "13800007919",
+      "email": "user0001@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 2,
       "username": "pet_user_0002",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "罗晨",
+      "gender": "UNSPECIFIED",
+      "phone": "13800015838",
+      "email": "user0002@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 3,
       "username": "pet_user_0003",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "冯磊",
+      "gender": "FEMALE",
+      "phone": "13800023757",
+      "email": "user0003@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 4,
       "username": "pet_user_0004",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "陈若彤",
+      "gender": "MALE",
+      "phone": "13800031676",
+      "email": "user0004@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 5,
       "username": "pet_user_0005",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "吴晓雨",
+      "gender": "UNSPECIFIED",
+      "phone": "13800039595",
+      "email": "user0005@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 6,
       "username": "pet_user_0006",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "何俊杰",
+      "gender": "FEMALE",
+      "phone": "13800047514",
+      "email": "user0006@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 7,
       "username": "pet_user_0007",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "唐天乐",
+      "gender": "MALE",
+      "phone": "13800055433",
+      "email": "user0007@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 8,
       "username": "pet_user_0008",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "曹静",
+      "gender": "UNSPECIFIED",
+      "phone": "13800063352",
+      "email": "user0008@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 9,
       "username": "pet_user_0009",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "黄一诺",
+      "gender": "FEMALE",
+      "phone": "13800071271",
+      "email": "user0009@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 10,
       "username": "pet_user_0010",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "胡瑞",
+      "gender": "MALE",
+      "phone": "13800079190",
+      "email": "user0010@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 11,
       "username": "pet_user_0011",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "宋可",
+      "gender": "UNSPECIFIED",
+      "phone": "13800087109",
+      "email": "user0011@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 12,
       "username": "pet_user_0012",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "萧梦琪",
+      "gender": "FEMALE",
+      "phone": "13800095028",
+      "email": "user0012@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 13,
       "username": "pet_user_0013",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "张阳",
+      "gender": "MALE",
+      "phone": "13800102947",
+      "email": "user0013@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 14,
       "username": "pet_user_0014",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "朱佳",
+      "gender": "UNSPECIFIED",
+      "phone": "13800110866",
+      "email": "user0014@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 15,
       "username": "pet_user_0015",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "郑嘉诚",
+      "gender": "FEMALE",
+      "phone": "13800118785",
+      "email": "user0015@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 16,
       "username": "pet_user_0016",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "于伟",
+      "gender": "MALE",
+      "phone": "13800126704",
+      "email": "user0016@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 17,
       "username": "pet_user_0017",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "王思雨",
+      "gender": "UNSPECIFIED",
+      "phone": "13800134623",
+      "email": "user0017@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 18,
       "username": "pet_user_0018",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "徐安琪",
+      "gender": "FEMALE",
+      "phone": "13800142542",
+      "email": "user0018@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 19,
       "username": "pet_user_0019",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "高宁",
+      "gender": "MALE",
+      "phone": "13800150461",
+      "email": "user0019@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 20,
       "username": "pet_user_0020",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "韩欣怡",
+      "gender": "UNSPECIFIED",
+      "phone": "13800158380",
+      "email": "user0020@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 21,
       "username": "pet_user_0021",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "林雪",
+      "gender": "FEMALE",
+      "phone": "13800166299",
+      "email": "user0021@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 22,
       "username": "pet_user_0022",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "周悦",
+      "gender": "MALE",
+      "phone": "13800174218",
+      "email": "user0022@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 23,
       "username": "pet_user_0023",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "郭宇航",
+      "gender": "UNSPECIFIED",
+      "phone": "13800182137",
+      "email": "user0023@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
     },
     {
       "id": 24,
       "username": "pet_user_0024",
       "accountType": "PERSONAL",
       "role": "USER",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "name": "谢琳",
+      "gender": "FEMALE",
+      "phone": "13800190056",
+      "email": "user0024@example.com",
+      "mark": "",
+      "createdAt": "2026-08-02 09:00:00"
+    }
+  ],
+  "teams": [
+    {
+      "id": 1,
+      "ownerUserId": 301,
+      "name": "暖爪001小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "林雪",
+      "contactPhone": "13900003571",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-02 09:00:00",
+      "members": [
+        {
+          "name": "孙浩然",
+          "gender": "MALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "罗晨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "冯磊",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 13,
+      "mark": ""
+    },
+    {
+      "id": 2,
+      "ownerUserId": 302,
+      "name": "桃花巷002小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "周悦",
+      "contactPhone": "13900007142",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-03 09:00:00",
+      "members": [
+        {
+          "name": "罗晨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "冯磊",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "陈若彤",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 12,
+      "mark": ""
+    },
+    {
+      "id": 3,
+      "ownerUserId": 303,
+      "name": "小橘灯003小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "郭宇航",
+      "contactPhone": "13900010713",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-04 09:00:00",
+      "members": [
+        {
+          "name": "冯磊",
+          "gender": "FEMALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "陈若彤",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "吴晓雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 11,
+      "mark": ""
+    },
+    {
+      "id": 4,
+      "ownerUserId": 304,
+      "name": "守护星004小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "谢琳",
+      "contactPhone": "13900014284",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-05 09:00:00",
+      "members": [
+        {
+          "name": "陈若彤",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "吴晓雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "何俊杰",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 10,
+      "mark": ""
+    },
+    {
+      "id": 5,
+      "ownerUserId": 305,
+      "name": "毛孩子之家005小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "程子涵",
+      "contactPhone": "13900017855",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-06 09:00:00",
+      "members": [
+        {
+          "name": "吴晓雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "何俊杰",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "唐天乐",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 6,
+      "ownerUserId": 306,
+      "name": "安心尾巴006小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "刘梓萱",
+      "contactPhone": "13900021426",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-07 09:00:00",
+      "members": [
+        {
+          "name": "何俊杰",
+          "gender": "FEMALE",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "唐天乐",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "曹静",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 7,
+      "ownerUserId": 307,
+      "name": "春风救助007小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "马明",
+      "contactPhone": "13900024997",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-08 09:00:00",
+      "members": [
+        {
+          "name": "唐天乐",
+          "gender": "MALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "曹静",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "黄一诺",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 8,
+      "ownerUserId": 308,
+      "name": "流浪动物互助008小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "梁文博",
+      "contactPhone": "13900028568",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-09 09:00:00",
+      "members": [
+        {
+          "name": "曹静",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "黄一诺",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "胡瑞",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 9,
+      "ownerUserId": 309,
+      "name": "有家可归009小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "董晨曦",
+      "contactPhone": "13900032139",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-10 09:00:00",
+      "members": [
+        {
+          "name": "黄一诺",
+          "gender": "FEMALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "胡瑞",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "宋可",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 10,
+      "ownerUserId": 310,
+      "name": "爱宠同行010小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "李洋",
+      "contactPhone": "13900035710",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-11 09:00:00",
+      "members": [
+        {
+          "name": "胡瑞",
+          "gender": "MALE",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "宋可",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "萧梦琪",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 11,
+      "ownerUserId": 311,
+      "name": "暖爪011小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "孙浩然",
+      "contactPhone": "13900039281",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-12 09:00:00",
+      "members": [
+        {
+          "name": "宋可",
+          "gender": "UNSPECIFIED",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "萧梦琪",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "张阳",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 12,
+      "ownerUserId": 312,
+      "name": "桃花巷012小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "罗晨",
+      "contactPhone": "13900042852",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-13 09:00:00",
+      "members": [
+        {
+          "name": "萧梦琪",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "张阳",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "朱佳",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 13,
+      "ownerUserId": 313,
+      "name": "小橘灯013小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "冯磊",
+      "contactPhone": "13900046423",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-14 09:00:00",
+      "members": [
+        {
+          "name": "张阳",
+          "gender": "MALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "朱佳",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "郑嘉诚",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 14,
+      "ownerUserId": 314,
+      "name": "守护星014小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "陈若彤",
+      "contactPhone": "13900049994",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-15 09:00:00",
+      "members": [
+        {
+          "name": "朱佳",
+          "gender": "UNSPECIFIED",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "郑嘉诚",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "于伟",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 15,
+      "ownerUserId": 315,
+      "name": "毛孩子之家015小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "吴晓雨",
+      "contactPhone": "13900053565",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-16 09:00:00",
+      "members": [
+        {
+          "name": "郑嘉诚",
+          "gender": "FEMALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "于伟",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "王思雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 16,
+      "ownerUserId": 316,
+      "name": "安心尾巴016小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "何俊杰",
+      "contactPhone": "13900057136",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-17 09:00:00",
+      "members": [
+        {
+          "name": "于伟",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "王思雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "徐安琪",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 17,
+      "ownerUserId": 317,
+      "name": "春风救助017小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "唐天乐",
+      "contactPhone": "13900060707",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-18 09:00:00",
+      "members": [
+        {
+          "name": "王思雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "徐安琪",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "高宁",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 18,
+      "ownerUserId": 318,
+      "name": "流浪动物互助018小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "曹静",
+      "contactPhone": "13900064278",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-19 09:00:00",
+      "members": [
+        {
+          "name": "徐安琪",
+          "gender": "FEMALE",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "高宁",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "韩欣怡",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 19,
+      "ownerUserId": 319,
+      "name": "有家可归019小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "黄一诺",
+      "contactPhone": "13900067849",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-20 09:00:00",
+      "members": [
+        {
+          "name": "高宁",
+          "gender": "MALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "韩欣怡",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "林雪",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 20,
+      "ownerUserId": 320,
+      "name": "爱宠同行020小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "胡瑞",
+      "contactPhone": "13900071420",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-21 09:00:00",
+      "members": [
+        {
+          "name": "韩欣怡",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "林雪",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "周悦",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 21,
+      "ownerUserId": 321,
+      "name": "暖爪021小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "宋可",
+      "contactPhone": "13900074991",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-22 09:00:00",
+      "members": [
+        {
+          "name": "林雪",
+          "gender": "FEMALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "周悦",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "郭宇航",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 22,
+      "ownerUserId": 322,
+      "name": "桃花巷022小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "萧梦琪",
+      "contactPhone": "13900078562",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-23 09:00:00",
+      "members": [
+        {
+          "name": "周悦",
+          "gender": "MALE",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "郭宇航",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "谢琳",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 23,
+      "ownerUserId": 323,
+      "name": "小橘灯023小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "张阳",
+      "contactPhone": "13900082133",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-24 09:00:00",
+      "members": [
+        {
+          "name": "郭宇航",
+          "gender": "UNSPECIFIED",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "谢琳",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "程子涵",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 24,
+      "ownerUserId": 324,
+      "name": "守护星024小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "朱佳",
+      "contactPhone": "13900085704",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-25 09:00:00",
+      "members": [
+        {
+          "name": "谢琳",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "程子涵",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "刘梓萱",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 25,
+      "ownerUserId": 325,
+      "name": "毛孩子之家025小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "郑嘉诚",
+      "contactPhone": "13900089275",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-26 09:00:00",
+      "members": [
+        {
+          "name": "程子涵",
+          "gender": "MALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "刘梓萱",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "马明",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 26,
+      "ownerUserId": 326,
+      "name": "安心尾巴026小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "于伟",
+      "contactPhone": "13900092846",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-27 09:00:00",
+      "members": [
+        {
+          "name": "刘梓萱",
+          "gender": "UNSPECIFIED",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "马明",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "梁文博",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 27,
+      "ownerUserId": 327,
+      "name": "春风救助027小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "王思雨",
+      "contactPhone": "13900096417",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-28 09:00:00",
+      "members": [
+        {
+          "name": "马明",
+          "gender": "FEMALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "梁文博",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "董晨曦",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 28,
+      "ownerUserId": 328,
+      "name": "流浪动物互助028小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "徐安琪",
+      "contactPhone": "13900099988",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-29 09:00:00",
+      "members": [
+        {
+          "name": "梁文博",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "董晨曦",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "李洋",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 29,
+      "ownerUserId": 329,
+      "name": "有家可归029小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "高宁",
+      "contactPhone": "13900103559",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-30 09:00:00",
+      "members": [
+        {
+          "name": "董晨曦",
+          "gender": "UNSPECIFIED",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "李洋",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "孙浩然",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 30,
+      "ownerUserId": 330,
+      "name": "爱宠同行030小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "韩欣怡",
+      "contactPhone": "13900107130",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-08-31 09:00:00",
+      "members": [
+        {
+          "name": "李洋",
+          "gender": "FEMALE",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "孙浩然",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "罗晨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 31,
+      "ownerUserId": 331,
+      "name": "暖爪031小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "林雪",
+      "contactPhone": "13900110701",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-01 09:00:00",
+      "members": [
+        {
+          "name": "孙浩然",
+          "gender": "MALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "罗晨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "冯磊",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 32,
+      "ownerUserId": 332,
+      "name": "桃花巷032小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "周悦",
+      "contactPhone": "13900114272",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-02 09:00:00",
+      "members": [
+        {
+          "name": "罗晨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "冯磊",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "陈若彤",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 33,
+      "ownerUserId": 333,
+      "name": "小橘灯033小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "郭宇航",
+      "contactPhone": "13900117843",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-03 09:00:00",
+      "members": [
+        {
+          "name": "冯磊",
+          "gender": "FEMALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "陈若彤",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "吴晓雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 34,
+      "ownerUserId": 334,
+      "name": "守护星034小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "谢琳",
+      "contactPhone": "13900121414",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-04 09:00:00",
+      "members": [
+        {
+          "name": "陈若彤",
+          "gender": "MALE",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "吴晓雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "何俊杰",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 35,
+      "ownerUserId": 335,
+      "name": "毛孩子之家035小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "程子涵",
+      "contactPhone": "13900124985",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-05 09:00:00",
+      "members": [
+        {
+          "name": "吴晓雨",
+          "gender": "UNSPECIFIED",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "何俊杰",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "唐天乐",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 36,
+      "ownerUserId": 336,
+      "name": "安心尾巴036小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "刘梓萱",
+      "contactPhone": "13900128556",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-06 09:00:00",
+      "members": [
+        {
+          "name": "何俊杰",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "唐天乐",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "曹静",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 37,
+      "ownerUserId": 337,
+      "name": "春风救助037小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "马明",
+      "contactPhone": "13900132127",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-07 09:00:00",
+      "members": [
+        {
+          "name": "唐天乐",
+          "gender": "MALE",
+          "memberRole": "协调员"
+        },
+        {
+          "name": "曹静",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "黄一诺",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 38,
+      "ownerUserId": 338,
+      "name": "流浪动物互助038小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "梁文博",
+      "contactPhone": "13900135698",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-08 09:00:00",
+      "members": [
+        {
+          "name": "曹静",
+          "gender": "UNSPECIFIED",
+          "memberRole": "临时照护"
+        },
+        {
+          "name": "黄一诺",
+          "gender": "FEMALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "胡瑞",
+          "gender": "MALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 39,
+      "ownerUserId": 339,
+      "name": "有家可归039小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "董晨曦",
+      "contactPhone": "13900139269",
+      "isPublicWelfare": true,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-09 09:00:00",
+      "members": [
+        {
+          "name": "黄一诺",
+          "gender": "FEMALE",
+          "memberRole": "领养回访"
+        },
+        {
+          "name": "胡瑞",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "宋可",
+          "gender": "UNSPECIFIED",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
+    },
+    {
+      "id": 40,
+      "ownerUserId": 340,
+      "name": "爱宠同行040小组",
+      "description": "开展本地流浪动物救助、临时照护与领养回访，服务范围以社区周边为主。",
+      "contactName": "李洋",
+      "contactPhone": "13900142840",
+      "isPublicWelfare": false,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-10 09:00:00",
+      "members": [
+        {
+          "name": "胡瑞",
+          "gender": "MALE",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "宋可",
+          "gender": "UNSPECIFIED",
+          "memberRole": "志愿者"
+        },
+        {
+          "name": "萧梦琪",
+          "gender": "FEMALE",
+          "memberRole": "照护协助"
+        }
+      ],
+      "caredPetCount": 9,
+      "mark": ""
     }
   ]
 }

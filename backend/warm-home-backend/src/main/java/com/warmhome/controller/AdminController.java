@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.warmhome.dto.MarkUpdateRequest;
+import com.warmhome.dto.OrgStatusUpdateRequest;
 import com.warmhome.dto.ReviewRequest;
 import com.warmhome.dto.RoleUpdateRequest;
 import com.warmhome.dto.UserStatusUpdateRequest;
@@ -27,6 +29,12 @@ public class AdminController {
 		this.fosterFamilyService = fosterFamilyService;
 	}
 
+	@GetMapping("/users")
+	public java.util.List<AdminService.AdminUserView> listUsers() { return adminService.listUsers(); }
+
+	@GetMapping("/organizations")
+	public java.util.List<AdminService.AdminOrgView> listOrganizations() { return adminService.listOrganizations(); }
+
 	@PatchMapping("/users/{id}/role")
 	public AdminService.AdminUserView updateRole(@PathVariable Long id, @Valid @RequestBody RoleUpdateRequest request,
 			@AuthenticationPrincipal UserPrincipal operator) {
@@ -37,6 +45,22 @@ public class AdminController {
 	public AdminService.AdminUserView updateStatus(@PathVariable Long id, @Valid @RequestBody UserStatusUpdateRequest request,
 			@AuthenticationPrincipal UserPrincipal operator) {
 		return adminService.updateStatus(id, request, operator);
+	}
+
+	@PatchMapping("/users/{id}/mark")
+	public AdminService.AdminUserView markUser(@PathVariable Long id, @Valid @RequestBody MarkUpdateRequest request,
+			@AuthenticationPrincipal UserPrincipal operator) {
+		return adminService.markUser(id, request.mark(), operator);
+	}
+
+	@PatchMapping("/organizations/{id}/status")
+	public AdminService.AdminOrgView updateOrganizationStatus(@PathVariable Long id, @Valid @RequestBody OrgStatusUpdateRequest request) {
+		return adminService.updateOrganizationStatus(id, request.status());
+	}
+
+	@PatchMapping("/organizations/{id}/mark")
+	public AdminService.AdminOrgView markOrganization(@PathVariable Long id, @Valid @RequestBody MarkUpdateRequest request) {
+		return adminService.markOrganization(id, request.mark());
 	}
 
 	@PatchMapping("/foster-families/{id}/review")

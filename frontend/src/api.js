@@ -11,13 +11,34 @@ function demoDb() {
     const raw = localStorage.getItem(DEMO_KEY)
     if (raw) {
       const cached = JSON.parse(raw)
-      // 兼容旧缓存：补充后来加入的演示管理员账号
-      if (!cached.users.some(u => u.username === 'admin_demo')) {
-        cached.users.push({
-          id: 900, username: 'admin_demo', accountType: 'PERSONAL', role: 'ADMIN', status: 'ACTIVE',
+      // 兼容旧缓存：移除旧演示管理员，加入固定管理员 LY；角色统一为 ADMIN / USER
+      cached.users = (cached.users || []).filter(u => u.username !== 'admin_demo')
+      const admin = cached.users.find(u => u.username === 'LY')
+      if (!admin) {
+        cached.users.unshift({
+          id: 900, username: 'LY', accountType: 'PERSONAL', role: 'ADMIN', status: 'ACTIVE', password: 'qweasdzxc',
         })
-        persist(cached)
+      } else {
+        // 旧缓存中可能缺少密码字段或角色不正确，固定管理员始终以约定值为准
+        Object.assign(admin, { role: 'ADMIN', status: 'ACTIVE', password: 'qweasdzxc' })
       }
+      cached.users.forEach(u => { if (!['ADMIN', 'USER'].includes(u.role)) u.role = 'USER' })
+      cached.teams = cached.teams || clone(demoData.teams)
+      cached.teamApplications = cached.teamApplications || []
+      // 兼容旧缓存：补齐管理后台展示所需的用户档案与组织标记字段
+      cached.users.forEach(u => {
+        if (u.name === undefined) {
+          const seed = demoData.users.find(s => s.id === u.id)
+          Object.assign(u, {
+            name: seed?.name || '暖窝用户', gender: seed?.gender || 'UNSPECIFIED',
+            phone: seed?.phone || '', email: seed?.email || '', mark: '',
+            createdAt: seed?.createdAt || '2026-08-02 09:00:00',
+          })
+        }
+        if (u.mark === undefined) u.mark = ''
+      })
+      cached.teams.forEach(t => { if (t.mark === undefined) t.mark = '' })
+      persist(cached)
       return cached
     }
   } catch { /* 忽略损坏的本地数据 */ }
@@ -38,6 +59,7 @@ function freshId() {
   const allIds = [
     ...db.pets.map(x => x.id), ...db.families.map(x => x.id), ...db.orders.map(x => x.id),
     ...db.listings.map(x => x.profileId), ...db.applications.map(x => x.id), ...db.users.map(x => x.id),
+    ...(db.teams || []).map(x => x.id), ...(db.teamApplications || []).map(x => x.id),
   ]
   const maxId = Math.max(nextId, ...allIds)
   nextId = maxId + 1
@@ -64,8 +86,14 @@ function demoRequest(method, fullPath, body) {
   if (path === '/api/health' && method === 'GET') return { status: 'UP' }
 
   if (path === '/api/auth/login' && method === 'POST') {
-    const found = db.users.find(u => u.username === String(body.username || '').trim())
-    if (!found || String(body.password || '').length < 8) throw err('用户名或密码不正确', 401)
+    const username = String(body.username || '').trim()
+    const password = String(body.password || '')
+    const found = db.users.find(u => u.username === username)
+    // 固定管理员账号需精确校验密码；其余演示账号保持任意 8 位以上密码即可。
+    if (!found) throw err('用户名或密码不正确', 401)
+    if (found.username === 'LY') {
+      if (password !== 'qweasdzxc') throw err('用户名或密码不正确', 401)
+    } else if (password.length < 8) throw err('用户名或密码不正确', 401)
     return {
       accessToken: 'demo-token-' + found.id,
       tokenType: 'Bearer',
@@ -74,9 +102,11 @@ function demoRequest(method, fullPath, body) {
     }
   }
   if (path === '/api/auth/register' && method === 'POST') {
-    if (db.users.some(u => u.username === body.username)) throw err('用户名已被注册')
+    const username = String(body.username || '').trim()
+    if (username.length < 1 || username.length > 50) throw err('用户名长度需在 1-50 字之间')
+    if (db.users.some(u => u.username === username)) throw err('用户名已被注册')
     const created = {
-      id: freshId(), username: body.username,
+      id: freshId(), username,
       accountType: body.accountType || 'PERSONAL', role: 'USER', status: 'ACTIVE',
     }
     db.users.push(created)
@@ -228,6 +258,89 @@ function demoRequest(method, fullPath, body) {
     persist(db); return clone(app)
   }
 
+  // ---- 团队 / 组织 ----
+  // 浏览：全平台注册的团队
+  if (path === '/api/teams' && method === 'GET') {
+    const keyword = (query.get('keyword') || '').trim()
+    return clone(db.teams.filter(t => t.status === 'ACTIVE' && (!keyword || t.name.includes(keyword) || (t.description || '').includes(keyword) || (t.contactName || '').includes(keyword)))
+      .sort((a, b) => b.id - a.id))
+  }
+  // 我创建的团队
+  if (path === '/api/teams/mine' && method === 'GET') {
+    if (!isLoggedIn()) throw err('请先登录', 401)
+    return clone(db.teams.filter(t => t.ownerUserId === user.id).sort((a, b) => b.id - a.id))
+  }
+  // 创建团队
+  if (path === '/api/teams' && method === 'POST') {
+    if (!isLoggedIn()) throw err('请先登录后创建团队', 401)
+    const name = String(body.name || '').trim()
+    if (!name || name.length > 50) throw err('团队名称需在 1-50 字之间')
+    const created = {
+      id: freshId(), ownerUserId: user.id, name,
+      description: String(body.description || '').trim(),
+      contactName: String(body.contactName || user.username).trim(),
+      contactPhone: String(body.contactPhone || '').trim(),
+      isPublicWelfare: Boolean(body.isPublicWelfare), status: 'ACTIVE',
+      createdAt: new Date().toISOString(), caredPetCount: 0,
+      members: [{ userId: user.id, name: user.username, memberRole: '创建者', gender: 'UNSPECIFIED' }],
+    }
+    db.teams.unshift(created); persist(db); return clone(created)
+  }
+  // 团队详情
+  if ((match = path.match(/^\/api\/teams\/(\d+)$/)) && method === 'GET') {
+    const team = db.teams.find(t => t.id === Number(match[1]))
+    if (!team) throw err('团队不存在', 404)
+    return clone(team)
+  }
+  // 申请加入团队（提交申请，等待创建者审核）
+  if ((match = path.match(/^\/api\/teams\/(\d+)\/apply$/)) && method === 'POST') {
+    if (!isLoggedIn()) throw err('请先登录后申请加入', 401)
+    const team = db.teams.find(t => t.id === Number(match[1]))
+    if (!team) throw err('团队不存在', 404)
+    if (team.ownerUserId === user.id) throw err('这是你创建的团队')
+    const pending = db.teamApplications.find(a => a.teamId === team.id && a.applicantUserId === user.id && a.status === 'PENDING')
+    if (pending) throw err('你已提交申请，请等待审核')
+    const member = (team.members || []).some(m => m.userId === user.id)
+    if (member) throw err('你已经是该团队成员')
+    const created = {
+      id: freshId(), teamId: team.id, teamName: team.name,
+      applicantUserId: user.id, applicantName: user.username,
+      message: String(body.message || '').trim(), status: 'PENDING',
+      createdAt: new Date().toISOString(),
+    }
+    db.teamApplications.push(created); persist(db); return clone(created)
+  }
+  // 我的入团申请
+  if (path === '/api/teams/applications/mine' && method === 'GET') {
+    if (!isLoggedIn()) throw err('请先登录', 401)
+    return clone(db.teamApplications.filter(a => a.applicantUserId === user.id)
+      .sort((a, b) => b.id - a.id))
+  }
+  // 团队收到的申请（创建者查看）
+  if ((match = path.match(/^\/api\/teams\/(\d+)\/applications$/)) && method === 'GET') {
+    if (!isLoggedIn()) throw err('请先登录', 401)
+    const team = db.teams.find(t => t.id === Number(match[1]))
+    if (!team) throw err('团队不存在', 404)
+    if (team.ownerUserId !== user.id && user.role !== 'ADMIN') throw err('无权查看该团队的申请', 403)
+    return clone(db.teamApplications.filter(a => a.teamId === team.id).sort((a, b) => b.id - a.id))
+  }
+  // 审核入团申请
+  if ((match = path.match(/^\/api\/teams\/applications\/(\d+)\/review$/)) && method === 'POST') {
+    if (!isLoggedIn()) throw err('请先登录', 401)
+    const application = db.teamApplications.find(a => a.id === Number(match[1]))
+    if (!application) throw err('申请不存在', 404)
+    const team = db.teams.find(t => t.id === application.teamId)
+    if (!team || (team.ownerUserId !== user.id && user.role !== 'ADMIN')) throw err('无权审核该申请', 403)
+    application.status = body.decision === 'APPROVED' ? 'APPROVED' : 'REJECTED'
+    if (application.status === 'APPROVED') {
+      team.members = team.members || []
+      if (!team.members.some(m => m.userId === application.applicantUserId)) {
+        team.members.push({ userId: application.applicantUserId, name: application.applicantName, memberRole: '成员', gender: 'UNSPECIFIED' })
+      }
+    }
+    persist(db); return clone(application)
+  }
+
   if (path === '/api/admin/foster-families/pending' && method === 'GET') {
     return clone(db.families.filter(f => f.status === 'PENDING'))
   }
@@ -237,11 +350,44 @@ function demoRequest(method, fullPath, body) {
     family.status = body.decision === 'APPROVED' ? 'ACTIVE' : 'REJECTED'
     persist(db); return clone(family)
   }
-  if ((match = path.match(/^\/api\/admin\/users\/(\d+)\/(role|status)$/)) && method === 'PATCH') {
+  if (path === '/api/admin/users' && method === 'GET') {
+    return clone(db.users.map(u => ({
+      id: u.id, username: u.username, name: u.name || '暖窝用户', gender: u.gender || 'UNSPECIFIED',
+      phone: u.phone || '', email: u.email || '', accountType: u.accountType || 'PERSONAL',
+      role: u.role, status: u.status, mark: u.mark || '', createdAt: u.createdAt || '',
+    })).sort((a, b) => b.id - a.id))
+  }
+  if (path === '/api/admin/organizations' && method === 'GET') {
+    return clone((db.teams || []).map(t => ({
+      id: t.id, ownerUserId: t.ownerUserId, name: t.name, description: t.description || '',
+      contactName: t.contactName || '', contactPhone: t.contactPhone || '',
+      isPublicWelfare: Boolean(t.isPublicWelfare), status: t.status, mark: t.mark || '',
+      ownerName: (db.users.find(u => u.id === t.ownerUserId) || {}).name || '组织负责人',
+      memberCount: (t.members || []).length, caredPetCount: t.caredPetCount || 0,
+    })).sort((a, b) => b.id - a.id))
+  }
+  if ((match = path.match(/^\/api\/admin\/users\/(\d+)\/(role|status|mark)$/)) && method === 'PATCH') {
     const target = db.users.find(u => u.id === Number(match[1]))
     if (!target) throw err('用户不存在', 404)
-    target[match[2]] = match[2] === 'role' ? body.role : body.status
-    persist(db); return clone(target)
+    const kind = match[2]
+    target[kind] = kind === 'mark' ? String(body.mark || '').trim() : (kind === 'role' ? body.role : body.status)
+    persist(db)
+    return clone({
+      id: target.id, username: target.username, name: target.name || '', gender: target.gender || '',
+      phone: target.phone || '', email: target.email || '', accountType: target.accountType || 'PERSONAL',
+      role: target.role, status: target.status, mark: target.mark || '', createdAt: target.createdAt || '',
+    })
+  }
+  if ((match = path.match(/^\/api\/admin\/organizations\/(\d+)\/(status|mark)$/)) && method === 'PATCH') {
+    const team = (db.teams || []).find(t => t.id === Number(match[1]))
+    if (!team) throw err('组织不存在', 404)
+    const kind = match[2]
+    team[kind] = kind === 'mark' ? String(body.mark || '').trim() : body.status
+    persist(db)
+    return clone({
+      id: team.id, name: team.name, status: team.status, mark: team.mark || '',
+      memberCount: (team.members || []).length, caredPetCount: team.caredPetCount || 0,
+    })
   }
 
   throw err('演示模式暂不支持该操作')
@@ -261,7 +407,9 @@ function switchToDemo(reason) {
  * 统一请求入口。网络失败自动降级为演示数据；业务错误（4xx/5xx）原样抛出。
  */
 export async function request(method, path, body, options = {}) {
-  if (auth.mode === 'demo' && !options.forceLive) {
+  // 团队接口后端尚未提供，始终使用本地演示数据，避免落到后端 401。
+  const isTeamPath = path === '/api/teams' || path.startsWith('/api/teams/')
+  if (isTeamPath || (auth.mode === 'demo' && !options.forceLive)) {
     return demoRequest(method, path, body)
   }
   const headers = { Accept: 'application/json' }

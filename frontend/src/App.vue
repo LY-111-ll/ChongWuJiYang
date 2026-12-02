@@ -12,13 +12,16 @@ import PetsView from './views/PetsView.vue'
 import OrdersView from './views/OrdersView.vue'
 import ApplicationsView from './views/ApplicationsView.vue'
 import MessagesView from './views/MessagesView.vue'
+import TeamsView from './views/TeamsView.vue'
+import TeamCreateView from './views/TeamCreateView.vue'
+import MyTeamsView from './views/MyTeamsView.vue'
 import AuthView from './views/AuthView.vue'
 import AdminView from './views/AdminView.vue'
 
 const menuOpen = ref(false)
 const userMenuOpen = ref(false)
 
-const protectedPages = ['/pets', '/orders', '/applications', '/messages', '/admin']
+const protectedPages = ['/pets', '/orders', '/applications', '/messages', '/admin', '/my-teams', '/teams/create']
 
 const currentView = computed(() => {
   const path = route.path
@@ -34,6 +37,9 @@ const currentView = computed(() => {
   if (path === '/orders') return OrdersView
   if (path === '/applications') return ApplicationsView
   if (path === '/messages') return MessagesView
+  if (path === '/teams') return TeamsView
+  if (path === '/teams/create') return TeamCreateView
+  if (path === '/my-teams') return MyTeamsView
   if (path === '/login' || path === '/register') return AuthView
   if (path === '/admin') return AdminView
   return HomeView
@@ -56,9 +62,8 @@ function logout() {
 
 const unread = computed(() => unreadCount())
 
-const roleLabel = computed(() => ({
-  USER: '普通用户', ADMIN: '管理员', PERSONAL: '个人', TEAM: '团队',
-}[auth.user?.role] || '用户'))
+// 角色只有两种：管理员与普通用户（个人 / 团队账号都属于普通用户）。
+const roleLabel = computed(() => auth.user?.role === 'ADMIN' ? '管理员' : '普通用户')
 </script>
 
 <template>
@@ -86,6 +91,7 @@ const roleLabel = computed(() => ({
         <a href="#/pets" :class="{ active: isActive('/pets') }" @click.prevent="go('/pets')">我的宠物</a>
         <a href="#/orders" :class="{ active: isActive('/orders') }" @click.prevent="go('/orders')">寄养订单</a>
         <a href="#/messages" :class="{ active: isActive('/messages') }" @click.prevent="go('/messages')">消息<span v-if="unread" class="nav-badge">{{ unread }}</span></a>
+        <a href="#/teams" :class="{ active: isActive('/teams') }" @click.prevent="go('/teams')">加入组织</a>
         <a v-if="isAdmin" href="#/admin" :class="{ active: isActive('/admin') }" @click.prevent="go('/admin')">管理后台</a>
       </nav>
 
@@ -105,6 +111,8 @@ const roleLabel = computed(() => ({
               </div>
               <button type="button" @click="go('/messages')">我的消息</button>
               <button type="button" @click="go('/applications')">我的领养申请</button>
+              <button type="button" @click="go('/my-teams')">我的团队</button>
+              <button type="button" @click="go('/teams/create')">创建团队</button>
               <button v-if="isAdmin" type="button" @click="go('/admin')">管理后台</button>
               <button class="danger" type="button" @click="logout">退出登录</button>
             </div>

@@ -3,6 +3,7 @@ import { reactive } from 'vue'
 export const route = reactive({
   path: '/',
   params: {},
+  query: {},
 })
 
 export function parseHash() {
@@ -21,6 +22,7 @@ function sync() {
   const next = parseHash()
   route.path = next.path
   route.params = next.params
+  route.query = Object.fromEntries(next.query)
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
 }
 

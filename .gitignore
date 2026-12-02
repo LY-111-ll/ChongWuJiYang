@@ -24,6 +24,28 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+*.local
+application-local.*
+application-*.local.*
+application-*.secret.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.npmrc
+
+# 编辑器临时文件
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# 缓存与测试产物
+.vite/
+.eslintcache
+coverage/
 
 # 临时文件
 *.tmp

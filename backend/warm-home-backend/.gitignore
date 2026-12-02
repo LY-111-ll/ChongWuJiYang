@@ -1,6 +1,14 @@
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
+src/main/resources/application-local.*
+src/main/resources/application-*.local.*
+src/test/resources/application-local.*
+src/test/resources/application-*.local.*
+*.pem
+*.key
+*.jks
+*.keystore
 !**/src/main/**/target/
 !**/src/test/**/target/
 

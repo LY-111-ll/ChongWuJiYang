@@ -3,7 +3,7 @@ import { demoData } from './demo-data'
 
 // 接口地址：优先使用 .env 中的 VITE_API_BASE，默认本机 Spring Boot 端口。
 // 后端未启动时自动降级为示例数据，保证网站可以完整浏览。
-const API_BASE = (import.meta.env.VITE_API_BASE || 'http://localhost:8080').replace(/\/$/, '')
+const API_BASE = (import.meta.env.VITE_API_BASE ?? 'http://localhost:8080').replace(/\/$/, '')
 const DEMO_KEY = 'warmhome.demo-db'
 
 function demoDb() {
